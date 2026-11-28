@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Contact the LMS team for general questions, support, or partnership enquiries." />
+    <title>Contact Us | LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="content-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="LMS home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 4 14l20 9 20-9-20-9Z"/><path d="m10 18v13c4 5 24 5 28 0V18l-14 7-14-7Z"/><path d="M42 17v17"/></svg></span><span>LMS - Learning Management System</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+        <a href="./index.html">Home</a><a href="./about.html">About Us</a><a href="./solutions.html">Our Solutions</a><a href="./news.html">News and Events</a><a aria-current="page" href="./contact.html">Contact Us</a>
+      </nav>
+      <div class="header-actions">
+        <div class="theme-control"><label for="theme-select">Theme</label><select class="theme-select" id="theme-select"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="ocean">Ocean</option></select><span class="theme-status" role="status" aria-live="polite"></span></div>
+        <a class="button button-outline" href="./auth.html?mode=login">Log in</a><a class="button button-primary" href="./auth.html?mode=signup">Get Started</a>
+      </div>
+    </header>
+
+    <main class="content-main" id="main-content">
+      <section class="content-hero image-hero" style="background-image: url('./assets/images/contact-campus.webp')">
+        <p class="page-eyebrow">CONTACT US</p>
+        <h1>We’re here to help</h1>
+        <p>Have a question about learning with LMS, a partnership idea, or feedback about the site? Reach out and we’ll point you in the right direction.</p>
+      </section>
+      <section class="content-section contact-section">
+        <div class="contact-copy"><p class="page-eyebrow">GET IN TOUCH</p><h2>Choose the best way to reach us</h2><p>For the quickest response, include a short description of what you need and how we can follow up.</p>
+          <div class="contact-card"><span class="contact-icon" aria-hidden="true">@</span><div><h3>Email</h3><a href="mailto:contact@lmslearning.org">contact@lmslearning.org</a><p>General questions, learner support, and partnerships</p></div></div>
+          <div class="contact-card"><span class="contact-icon" aria-hidden="true">☎</span><div><h3>Phone</h3><a href="tel:+254700123456">+254 700 123 456</a><p>Monday to Friday · 9:00 a.m.–5:00 p.m. EAT</p></div></div>
+          <div class="contact-card"><span class="contact-icon" aria-hidden="true">⌖</span><div><h3>Visit</h3><p>Nairobi, Kenya · University Way, Nairobi</p></div></div>
+          <img class="contact-photo" src="./assets/images/team-collaboration.webp" alt="The LMS community working together" loading="lazy" />
+        </div>
+        <aside class="highlight-panel contact-aside"><p class="page-eyebrow">HOW WE CAN HELP</p><h2>Tell us what you’re looking for</h2><ul class="check-list"><li>Help getting started with the learning platform</li><li>Questions about courses and learning areas</li><li>Institutional or community partnership ideas</li><li>Feedback to help us improve accessibility</li></ul><a class="button button-primary" href="mailto:contact@lmslearning.org?subject=LMS%20enquiry">Email the LMS team</a></aside>
+      </section>
+      <section class="contact-note"><h2>A note about this prototype</h2><p>This is a demonstration website. Contact details and response hours are sample content and may need to be replaced with your organization’s verified information before launch.</p></section>
+      <section class="content-section content-section-stacked">
+        <div class="section-heading"><p class="page-eyebrow">COMMON QUESTIONS</p><h2>Before you get in touch</h2></div>
+        <div class="info-grid">
+          <article class="info-card"><h3>Where do I create an account?</h3><p>Use Get Started or Log in to open the demo account page. Creating an account adds a browser-only profile and opens the dashboard.</p></article>
+          <article class="info-card"><h3>Is this LMS connected to a server?</h3><p>This prototype stores demo account details in browser storage. It is for interface and learning-flow demonstration only.</p></article>
+          <article class="info-card"><h3>Can I change the appearance?</h3><p>Yes. Use the Theme selector in the header to choose System, Light, Dark, or Ocean. Your choice is saved between pages.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand"><span class="brand-mark footer-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 4 14l20 9 20-9-20-9Z"/><path d="m10 18v13c4 5 24 5 28 0V18l-14 7-14-7Z"/><path d="M42 17v17"/></svg></span><div><strong>LMS - Learning Management System</strong><p>Empowering learners and institutions with reliable, modern learning solutions.</p></div></div>
+      <div class="footer-column"><h3>Company</h3><a href="./about.html">About Us</a><a href="./solutions.html">Our Solutions</a><a href="./news.html">News and Events</a></div>
+      <div class="footer-column"><h3>Resources</h3><a href="./solutions.html">Learning areas</a><a href="./contact.html">Get support</a></div>
+      <div class="footer-column"><h3>Contact</h3><a href="mailto:contact@lmslearning.org">contact@lmslearning.org</a><a href="tel:+254700123456">+254 700 123 456</a><p>Nairobi, Kenya · University Way, Nairobi</p></div>
+      <div class="copyright">© 2026 LMS Learning Management System. All rights reserved.</div>
+    </footer>
+    <script type="module" src="./script.js"></script>
+    <script type="module" src="./theme.js"></script>
+  </body>
+</html>

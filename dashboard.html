@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Your LMS learning dashboard." />
+    <title>My dashboard | LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="dashboard-page">
+    <a class="skip-link" href="#dashboard-main">Skip to dashboard</a>
+    <header class="dashboard-header">
+      <a class="brand" href="./index.html" aria-label="LMS home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M24 5 4 14l20 9 20-9-20-9Z"/><path d="m10 18v13c4 5 24 5 28 0V18l-14 7-14-7Z"/><path d="M42 17v17"/></svg>
+        </span>
+        <span>LMS - Learning Management System</span>
+      </a>
+      <div class="theme-control">
+        <label for="theme-select">Theme</label>
+        <select class="theme-select" id="theme-select">
+          <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="ocean">Ocean</option>
+        </select>
+        <span class="theme-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="dashboard-actions">
+        <span class="user-badge" id="user-initials" aria-hidden="true"></span>
+        <span class="dashboard-user-name" id="user-name"></span>
+        <button class="button button-outline" id="logout-button" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main class="dashboard-main" id="dashboard-main">
+      <p class="demo-notice dashboard-demo-notice"><strong>Demo dashboard</strong><br />Your demo account is stored only in this browser. Authentication is not connected to a server.</p>
+      <section class="dashboard-welcome" aria-labelledby="welcome-title">
+        <p class="account-eyebrow">YOUR LEARNING SPACE</p>
+        <h1 id="welcome-title">Welcome back, <span id="welcome-name"></span>!</h1>
+        <p>Pick up where you left off or explore something new today.</p>
+      </section>
+
+      <section class="dashboard-stats" aria-label="Learning overview">
+        <article class="dashboard-stat"><span>Enrolled courses</span><strong>3</strong></article>
+        <article class="dashboard-stat"><span>Learning hours</span><strong>12.5</strong></article>
+        <article class="dashboard-stat"><span>Certificates earned</span><strong>1</strong></article>
+      </section>
+
+      <section class="dashboard-courses" aria-labelledby="courses-title">
+        <div class="dashboard-section-heading">
+          <div>
+            <p class="account-eyebrow">KEEP GROWING</p>
+            <h2 id="courses-title">Your courses</h2>
+          </div>
+          <a class="button button-outline" href="./index.html#solutions">Explore solutions</a>
+        </div>
+        <div class="dashboard-course-grid">
+          <article class="dashboard-course">
+            <img class="dashboard-course-image" src="./assets/images/solution-edtech.webp" alt="" />
+            <span class="dashboard-course-icon" aria-hidden="true">E</span>
+            <p class="course-category">EDTECH · 6 MODULES</p>
+            <h3>Foundations of Digital Learning</h3>
+            <p>Build practical skills for learning and teaching in a digital world.</p>
+            <div class="course-progress"><span><span class="visually-hidden">Course progress:</span> 4 of 6 modules</span><strong>65%</strong></div>
+            <div class="progress-track" role="progressbar" aria-label="Foundations of Digital Learning progress" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><span style="width: 65%"></span></div>
+            <a class="course-link" href="#courses-title">Continue course <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="dashboard-course">
+            <img class="dashboard-course-image" src="./assets/images/solution-agrotech.webp" alt="" />
+            <span class="dashboard-course-icon agro-icon" aria-hidden="true">A</span>
+            <p class="course-category">AGROTECH · 8 MODULES</p>
+            <h3>Smart Agriculture Essentials</h3>
+            <p>Discover data-informed approaches to sustainable agriculture.</p>
+            <div class="course-progress"><span><span class="visually-hidden">Course progress:</span> 2 of 8 modules</span><strong>25%</strong></div>
+            <div class="progress-track" role="progressbar" aria-label="Smart Agriculture Essentials progress" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"><span style="width: 25%"></span></div>
+            <a class="course-link" href="#courses-title">Continue course <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="dashboard-course">
+            <img class="dashboard-course-image" src="./assets/images/solution-digital-twins.webp" alt="" />
+            <span class="dashboard-course-icon twins-icon" aria-hidden="true">D</span>
+            <p class="course-category">DIGITAL TWINS · 5 MODULES</p>
+            <h3>Introduction to Digital Twins</h3>
+            <p>Explore how virtual models help us understand real-world systems.</p>
+            <div class="course-progress"><span><span class="visually-hidden">Course progress:</span> 1 of 5 modules</span><strong>20%</strong></div>
+            <div class="progress-track" role="progressbar" aria-label="Introduction to Digital Twins progress" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"><span style="width: 20%"></span></div>
+            <a class="course-link" href="#courses-title">Continue course <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./dashboard.js"></script>
+    <script type="module" src="./theme.js"></script>
+  </body>
+</html>
