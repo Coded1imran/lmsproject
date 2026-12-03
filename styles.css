@@ -66,6 +66,8 @@ body {
   place-items: center;
   border-radius: 50%;
   background: #dce7f3;
+  object-fit: contain;
+  padding: 4px;
 }
 .brand-mark svg { width: 28px; height: 28px; fill: #315f9f; stroke: #315f9f; stroke-width: 2; stroke-linejoin: round; }
 .main-nav {
