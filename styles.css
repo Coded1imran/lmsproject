@@ -386,6 +386,16 @@ main { max-width: 1440px; margin: 0 auto; background: var(--surface); }
 .dashboard-user-name { color: #39475b; font-size: 12px; font-weight: 600; }
 .dashboard-main { width: min(100% - 40px, 1120px); margin: 0 auto; padding: 28px 0 56px; }
 .dashboard-demo-notice { max-width: 500px; }
+.admin-main { min-height: calc(100vh - 74px); }
+.admin-login { margin: 48px auto; }
+.admin-welcome { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.admin-welcome > div > p:last-child { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.admin-message { margin: 14px 0; }
+.admin-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.admin-table { width: 100%; border-collapse: collapse; text-align: left; }
+.admin-table th, .admin-table td { padding: 13px 16px; border-bottom: 1px solid var(--border); color: var(--text); font-size: 12px; }
+.admin-table th { background: var(--surface-muted); color: var(--strong); font-size: 11px; }
+.admin-table tr:last-child td { border-bottom: 0; }
 .dashboard-welcome { padding: 10px 0 22px; }
 .dashboard-welcome h1 { font-size: clamp(24px, 4vw, 34px); }
 .dashboard-welcome > p:last-child { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
@@ -547,15 +557,14 @@ main { max-width: 1440px; margin: 0 auto; background: var(--surface); }
 .contact-note p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .contact-photo { width: 100%; height: 220px; margin: 24px 0 0; border-radius: 9px; object-fit: cover; }
 .account-main {
-  width: min(100% - 36px, 980px);
-  margin: 0 auto;
-  grid-template-columns: 1.15fr .85fr;
-  gap: 24px;
-  place-items: stretch center;
-  padding: 36px 0;
+  width: 100%;
+  margin: 0;
+  grid-template-columns: 1fr;
+  gap: 0;
+  place-items: center;
+  padding: 36px 18px;
 }
-.account-visual { min-height: 620px; border-radius: 12px; background: linear-gradient(rgba(27, 61, 92, .08), rgba(27, 61, 92, .38)), url("./assets/images/campus-community.webp") center/cover no-repeat; }
-.account-card { justify-self: end; }
+.account-card { justify-self: center; }
 .dashboard-course { overflow: hidden; }
 .dashboard-course-image { width: calc(100% + 38px); height: 150px; margin: -19px -19px 16px; object-fit: cover; }
 
@@ -582,6 +591,9 @@ html[data-theme="dark"] .news-overlay { color: #f1f5fa; background: linear-gradi
 html[data-theme="dark"] .account-page, html[data-theme="dark"] .dashboard-page { background: var(--page-bg); }
 html[data-theme="dark"] .account-header, html[data-theme="dark"] .dashboard-header { background: var(--surface); border-color: var(--border); }
 html[data-theme="dark"] .account-card, html[data-theme="dark"] .dashboard-stat, html[data-theme="dark"] .dashboard-course { background: var(--surface); border-color: var(--border); }
+html[data-theme="dark"] .admin-table-wrap { background: var(--surface); border-color: var(--border); }
+html[data-theme="dark"] .admin-table th, html[data-theme="dark"] .admin-table td { border-color: var(--border); color: var(--text); }
+html[data-theme="dark"] .admin-table th { background: var(--surface-muted); color: var(--strong); }
 html[data-theme="dark"] .account-card h1, html[data-theme="dark"] .dashboard-welcome h1, html[data-theme="dark"] .dashboard-section-heading h2, html[data-theme="dark"] .dashboard-stat strong, html[data-theme="dark"] .dashboard-course h3 { color: var(--strong); }
 html[data-theme="dark"] .form-field label, html[data-theme="dark"] .dashboard-user-name, html[data-theme="dark"] .course-progress strong { color: var(--text); }
 html[data-theme="dark"] .form-field input { border-color: var(--border); background: #111923; color: var(--text); }
@@ -628,8 +640,7 @@ html[data-theme="ocean"] .news-overlay { background: linear-gradient(90deg, rgba
   .home-benefit-grid { grid-template-columns: 1fr; }
   .home-benefit-card { min-height: auto; }
   .content-hero.image-hero { min-height: 300px; background-position: center; }
-  .account-main { width: calc(100% - 24px); grid-template-columns: 1fr; }
-  .account-visual { display: none; }
+  .account-main { padding: 24px 12px; }
   .account-card { justify-self: center; }
   .content-main { padding: 0 20px 40px; }
   .content-hero { padding: 52px 28px 42px; }

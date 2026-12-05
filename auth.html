@@ -28,9 +28,8 @@
     </header>
 
     <main class="account-main" id="account-main">
-      <div class="account-visual" role="img" aria-label="Students learning together in a campus group"></div>
       <section class="account-card" aria-labelledby="account-title">
-        <p class="demo-notice"><strong>Demo authentication</strong><br />This prototype stores demo account data in this browser only. Do not use a real or reused password.</p>
+      <p class="demo-notice"><strong>Secure account authentication</strong><br />Firebase Authentication handles passwords securely. Your name and email are stored in the Synopsix Firebase project.</p>
         <p class="account-eyebrow">WELCOME TO Synopsix</p>
         <h1 id="account-title">Your learning starts here</h1>
         <p class="account-intro">Sign in to continue, or create an account to explore your dashboard.</p>
@@ -66,7 +65,7 @@
           <div class="form-field">
             <label for="signup-password">Password</label>
             <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint" />
-            <small id="password-hint">Use at least 8 characters. Demo only—never use a password you use elsewhere.</small>
+            <small id="password-hint">Use at least 8 characters.</small>
           </div>
           <p class="form-message" id="signup-message" role="alert" aria-live="polite"></p>
           <button class="button button-primary account-submit" type="submit">Create account</button>
