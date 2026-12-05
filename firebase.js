@@ -46,8 +46,8 @@ const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyCH785cnvE7HLfPMEBNT_BMNFIo7rXnZQ8",
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "synopsixlmsproject.firebaseapp.com",
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "synopsixlmsproject",
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "ynopsixlmsproject.firebasestorage.app",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "661253112896",
   appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:661253112896:web:da40af0d9b3888e898cba5",
 };
 const requiredConfigKeys = ["apiKey", "authDomain", "projectId", "appId"];

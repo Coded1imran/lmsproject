@@ -115,7 +115,10 @@ try {
     try {
       const adminRecord = await getDoc(doc(db, "admins", user.uid));
       if (!adminRecord.exists()) {
-        showDenied("This account is signed in but has not been granted administrator access.");
+        showDenied(
+          `No admin record was found for this account in Firebase project "${auth.app.options.projectId}". ` +
+          `Create a Firestore document at admins/${user.uid}; its document ID must exactly match this UID.`
+        );
         return;
       }
 
