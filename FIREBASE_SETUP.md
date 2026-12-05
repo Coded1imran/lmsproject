@@ -1,7 +1,7 @@
 # Firebase setup
 
 1. Create a Firebase project and register a web app. In **Authentication**, enable the **Email/Password** provider. Create a Firestore database.
-2. Copy the web app settings from **Project settings → Your apps** into a local `.env.local` file, using the variable names in `.env.example`. Add the same variables to the Vercel project's environment settings, then redeploy. These web app settings are public client configuration; never put a Firebase Admin SDK private key in the site.
+2. The public Firebase Web app settings provided for this project are configured as client-side defaults. You can override them locally with `.env.local` or in Vercel's environment settings using the names in `.env.example`. These web app settings are public client configuration; never put a Firebase Admin SDK private key in the site.
 3. Deploy the Firestore rules from this project with the Firebase CLI:
 
    ```sh
