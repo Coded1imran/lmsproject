@@ -1,6 +1,7 @@
 import {
   createUserWithEmailAndPassword,
   doc,
+  firebaseErrorMessage,
   getFirebaseServices,
   serverTimestamp,
   setDoc,
@@ -73,7 +74,7 @@ loginPanel.addEventListener("submit", async (event) => {
     await signInWithEmailAndPassword(auth, email, password);
     redirectToDashboard();
   } catch (error) {
-    setMessage("login", error instanceof Error ? error.message : "Something went wrong. Please try again.");
+    setMessage("login", firebaseErrorMessage(error));
   }
 });
 
@@ -99,6 +100,6 @@ signupPanel.addEventListener("submit", async (event) => {
     });
     redirectToDashboard();
   } catch (error) {
-    setMessage("signup", error instanceof Error ? error.message : "Something went wrong. Please try again.");
+    setMessage("signup", firebaseErrorMessage(error));
   }
 });

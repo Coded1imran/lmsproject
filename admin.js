@@ -1,6 +1,7 @@
 import {
   collection,
   doc,
+  firebaseErrorMessage,
   getDoc,
   getFirebaseServices,
   getDocs,
@@ -90,7 +91,7 @@ try {
         String(formData.get("password"))
       );
     } catch (error) {
-      showError(loginMessage, error, "We couldn't sign you in. Please try again.");
+      loginMessage.textContent = firebaseErrorMessage(error);
     }
   });
 

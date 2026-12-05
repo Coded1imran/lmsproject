@@ -31,6 +31,17 @@ export {
   updateProfile,
 };
 
+export function firebaseErrorMessage(error) {
+  const code = typeof error === "object" && error !== null && "code" in error ? error.code : "";
+  if (code === "auth/configuration-not-found" || code === "auth/operation-not-allowed") {
+    return "Firebase Authentication is not configured for this project. In Firebase Console, open Authentication, click Get started, then enable Email/Password under Sign-in method.";
+  }
+  if (code === "auth/api-key-not-valid") {
+    return "Firebase rejected this web app API key. Check that the Firebase web app settings match the selected Firebase project.";
+  }
+  return error instanceof Error ? error.message : "Something went wrong. Please try again.";
+}
+
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyCH785cnvE7HLfPMEBNT_BMNFIo7rXnZQ8",
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "synopsixlmsproject.firebaseapp.com",
