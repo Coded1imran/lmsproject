@@ -459,7 +459,7 @@ main { max-width: 1440px; margin: 0 auto; background: var(--surface); }
   cursor: pointer;
   transition: color .25s ease, background-color .25s ease, border-color .25s ease;
 }
-.theme-icon { position: absolute; width: 20px; height: 20px; transition: opacity .2s ease, transform .45s cubic-bezier(.2, .8, .2, 1); }
+.theme-icon { position: absolute; width: 20px; height: 20px; color: var(--text); transition: opacity .2s ease, transform .45s cubic-bezier(.2, .8, .2, 1); }
 .theme-icon-sun { opacity: 1; transform: rotate(0) scale(1); }
 .theme-icon-moon { opacity: 0; transform: rotate(-180deg) scale(.5); }
 .theme-toggle:focus-visible { outline: 3px solid #8bb8ee; outline-offset: 3px; }
@@ -592,7 +592,7 @@ html[data-theme="dark"] {
   --strong: #fff;
   --border: #333;
 }
-html[data-theme="dark"] .theme-icon { filter: invert(1); }
+html[data-theme="dark"] .theme-toggle { color: #fff; background: #111; border-color: #555; }
 html[data-theme="dark"] .button-primary { background: #fff; color: #000; }
 html[data-theme="dark"] .button-primary:hover { background: #ddd; }
 html[data-theme="dark"] .button-outline, html[data-theme="dark"] .button-white { border-color: #777; color: #fff; }
