@@ -592,6 +592,7 @@ html[data-theme="dark"] {
   --strong: #fff;
   --border: #333;
 }
+html[data-theme="dark"] .theme-icon { filter: invert(1); }
 html[data-theme="dark"] .button-primary { background: #fff; color: #000; }
 html[data-theme="dark"] .button-primary:hover { background: #ddd; }
 html[data-theme="dark"] .button-outline, html[data-theme="dark"] .button-white { border-color: #777; color: #fff; }
