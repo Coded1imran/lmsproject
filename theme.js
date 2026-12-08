@@ -1,42 +1,40 @@
 const STORAGE_KEY = "lms-theme";
-const themeSelect = document.querySelector("#theme-select");
+const themeToggle = document.querySelector("#theme-toggle");
 const themeStatus = document.querySelector(".theme-status");
 const systemPreference = window.matchMedia("(prefers-color-scheme: dark)");
-const supportedThemes = new Set(["system", "light", "dark", "ocean"]);
 
-let selectedTheme = "system";
+let selectedTheme = "light";
 
 function applyTheme() {
-  const resolvedTheme = selectedTheme === "system"
-    ? (systemPreference.matches ? "dark" : "light")
-    : selectedTheme;
-  document.documentElement.dataset.theme = resolvedTheme;
-  themeSelect.value = selectedTheme;
+  document.documentElement.dataset.theme = selectedTheme;
+  const isDark = selectedTheme === "dark";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  const nextTheme = isDark ? "light" : "dark";
+  themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
+  themeToggle.title = `Switch to ${nextTheme} theme`;
 }
 
 try {
   const savedTheme = localStorage.getItem(STORAGE_KEY);
-  if (savedTheme && supportedThemes.has(savedTheme)) {
+  if (savedTheme === "dark" || savedTheme === "light") {
     selectedTheme = savedTheme;
+  } else {
+    selectedTheme = systemPreference.matches ? "dark" : "light";
   }
-} catch (error) {
-  themeStatus.textContent = "Theme preference could not be loaded.";
+} catch {
+  selectedTheme = systemPreference.matches ? "dark" : "light";
 }
 
 applyTheme();
 
-systemPreference.addEventListener("change", () => {
-  if (selectedTheme === "system") applyTheme();
-});
-
-themeSelect.addEventListener("change", () => {
-  selectedTheme = supportedThemes.has(themeSelect.value) ? themeSelect.value : "system";
+themeToggle.addEventListener("click", () => {
+  selectedTheme = selectedTheme === "dark" ? "light" : "dark";
   applyTheme();
 
   try {
     localStorage.setItem(STORAGE_KEY, selectedTheme);
     themeStatus.textContent = "";
-  } catch (error) {
+  } catch {
     themeStatus.textContent = "Theme changed, but your preference could not be saved.";
   }
 });
