@@ -46,7 +46,8 @@ body {
   display: flex;
   align-items: center;
   background: var(--surface);
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 10;
 }
 .brand {
@@ -344,6 +345,9 @@ main { max-width: 1440px; margin: 0 auto; background: var(--surface); }
   gap: 16px;
   background: #fff;
   border-bottom: 1px solid #e5eaf0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 .account-home-link { color: var(--blue); font-size: 13px; font-weight: 600; text-decoration: none; }
 .account-main { width: 100%; flex: 1; display: grid; place-items: center; padding: 36px 18px; }
