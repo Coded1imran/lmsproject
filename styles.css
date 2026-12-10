@@ -60,8 +60,8 @@ body {
   white-space: nowrap;
 }
 .brand-mark {
-  width: 50px;
-  height: 50px;
+  width: 64px;
+  height: 64px;
   display: grid;
   place-items: center;
   background: #fff;
@@ -253,7 +253,7 @@ main { max-width: 1440px; margin: 0 auto; background: var(--surface); }
   position: relative;
 }
 .footer-brand { display: flex; align-items: flex-start; gap: 10px; }
-.footer-mark { width: 44px; height: 44px; flex: 0 0 auto; background: #fff; }
+.footer-mark { width: 54px; height: 54px; flex: 0 0 auto; background: #fff; }
 .footer-mark svg { width: 24px; height: 24px; }
 .footer-brand strong { display: block; margin: 2px 0 5px; font-size: 11.5px; }
 .footer-brand p { max-width: 260px; margin: 0 0 7px; font-size: 8.5px; line-height: 1.35; }
@@ -309,7 +309,7 @@ main { max-width: 1440px; margin: 0 auto; background: var(--surface); }
 @media (max-width: 520px) {
   .site-header { padding: 10px 12px; }
   .brand { font-size: 12px; }
-  .brand-mark { width: 44px; height: 44px; }
+  .brand-mark { width: 56px; height: 56px; }
   .header-actions { gap: 7px; }
   .header-actions .button { height: 40px; padding: 0 8px; font-size: 10px; }
   .theme-control { gap: 4px; }
@@ -425,7 +425,7 @@ main { max-width: 1440px; margin: 0 auto; background: var(--surface); }
 }
 @media (max-width: 520px) {
   .account-header .brand { font-size: 12px; }
-  .account-header .brand-mark, .dashboard-header .brand-mark { width: 44px; height: 44px; }
+  .account-header .brand-mark, .dashboard-header .brand-mark { width: 56px; height: 56px; }
   .account-home-link { font-size: 11px; }
   .account-main { padding: 24px 12px; }
   .account-card { padding: 22px 18px; }
