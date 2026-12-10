@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Manage Synopsix accounts." />
+    <title>Admin dashboard | Synopsix</title>
+    <link rel="icon" type="image/jpeg" href="/assets/synopsix-logo-DTPihDbh.jpeg" />
+    <base href="/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/assets/admin-BLHoAZlD.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/styles-BD2F6dYX.js">
+    <link rel="modulepreload" crossorigin href="/assets/firebase-CMInCRYR.js">
+    <link rel="stylesheet" crossorigin href="/assets/styles-CmwazRhO.css">
+  </head>
+  <body class="dashboard-page">
+    <a class="skip-link" href="#admin-main">Skip to admin dashboard</a>
+    <header class="dashboard-header">
+      <a class="brand" href="./index.html" aria-label="Synopsix home">
+        <img class="brand-mark" src="/assets/synopsix-logo-DTPihDbh.jpeg" alt="Synopsix logo" />
+        <span>Admin</span>
+      </a>
+      <a class="account-home-link" href="./index.html">Back to site</a>
+    </header>
+
+    <main class="dashboard-main admin-main" id="admin-main">
+      <section class="account-card admin-login" id="admin-login">
+        <p class="account-eyebrow">ADMIN ACCESS</p>
+        <h1>Sign in to the admin dashboard</h1>
+        <p class="account-intro">Use the email and password for your authorized Firebase account.</p>
+        <form class="account-form" id="admin-login-form" novalidate>
+          <div class="form-field">
+            <label for="admin-email">Email address</label>
+            <input id="admin-email" name="email" type="email" autocomplete="username" required />
+          </div>
+          <div class="form-field">
+            <label for="admin-password">Password</label>
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <p class="form-message" id="admin-login-message" role="alert" aria-live="polite"></p>
+          <button class="button button-primary account-submit" type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section id="admin-denied" class="account-card admin-login" hidden>
+        <p class="account-eyebrow">ACCESS DENIED</p>
+        <h1>This account is not an administrator</h1>
+        <p class="account-intro" id="admin-denied-message">An administrator must grant access to this Firebase account.</p>
+        <button class="button button-outline" id="admin-denied-logout" type="button">Sign out</button>
+      </section>
+
+      <section id="admin-dashboard" hidden>
+        <div class="dashboard-welcome admin-welcome">
+          <div>
+            <p class="account-eyebrow">ADMINISTRATION</p>
+            <h1>Account overview</h1>
+            <p>Registered Synopsix accounts</p>
+          </div>
+          <button class="button button-outline" id="admin-logout" type="button">Log out</button>
+        </div>
+        <p class="form-message admin-message" id="admin-data-message" role="alert" aria-live="polite"></p>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Registered</th></tr></thead>
+            <tbody id="admin-users"></tbody>
+          </table>
+        </div>
+      </section>
+      <p class="form-message admin-message" id="admin-config-message" role="alert" aria-live="polite"></p>
+    </main>
+  </body>
+</html>
