@@ -60,14 +60,13 @@ body {
   white-space: nowrap;
 }
 .brand-mark {
-  width: 38px;
-  height: 38px;
+  width: 50px;
+  height: 50px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: #dce7f3;
+  background: #fff;
   object-fit: contain;
-  padding: 4px;
+  padding: 0;
 }
 .brand-mark svg { width: 28px; height: 28px; fill: #315f9f; stroke: #315f9f; stroke-width: 2; stroke-linejoin: round; }
 .main-nav {
@@ -254,7 +253,7 @@ main { max-width: 1440px; margin: 0 auto; background: var(--surface); }
   position: relative;
 }
 .footer-brand { display: flex; align-items: flex-start; gap: 10px; }
-.footer-mark { width: 34px; height: 34px; flex: 0 0 auto; background: #b8cbe0; }
+.footer-mark { width: 44px; height: 44px; flex: 0 0 auto; background: #fff; }
 .footer-mark svg { width: 24px; height: 24px; }
 .footer-brand strong { display: block; margin: 2px 0 5px; font-size: 11.5px; }
 .footer-brand p { max-width: 260px; margin: 0 0 7px; font-size: 8.5px; line-height: 1.35; }
@@ -310,7 +309,7 @@ main { max-width: 1440px; margin: 0 auto; background: var(--surface); }
 @media (max-width: 520px) {
   .site-header { padding: 10px 12px; }
   .brand { font-size: 12px; }
-  .brand-mark { width: 34px; height: 34px; }
+  .brand-mark { width: 44px; height: 44px; }
   .header-actions { gap: 7px; }
   .header-actions .button { height: 40px; padding: 0 8px; font-size: 10px; }
   .theme-control { gap: 4px; }
@@ -426,7 +425,7 @@ main { max-width: 1440px; margin: 0 auto; background: var(--surface); }
 }
 @media (max-width: 520px) {
   .account-header .brand { font-size: 12px; }
-  .account-header .brand-mark, .dashboard-header .brand-mark { width: 34px; height: 34px; }
+  .account-header .brand-mark, .dashboard-header .brand-mark { width: 44px; height: 44px; }
   .account-home-link { font-size: 11px; }
   .account-main { padding: 24px 12px; }
   .account-card { padding: 22px 18px; }
@@ -613,7 +612,7 @@ html[data-theme="dark"] .demo-notice { border-color: #666; background: #222; col
 html[data-theme="dark"] .user-badge { background: #222; color: #fff; }
 html[data-theme="dark"] .progress-track { background: #333; }
 html[data-theme="dark"] .site-footer { color: var(--text); }
-html[data-theme="dark"] .footer-mark { background: #222; }
+html[data-theme="dark"] .footer-mark { background: #fff; }
 
 @media (max-width: 900px) {
   .site-header .header-actions { flex-wrap: wrap; }
