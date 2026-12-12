@@ -9,16 +9,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js"></script>
-    <script type="module" crossorigin src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"></script>
-    <script type="module" crossorigin src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js"></script>
-    <script type="module" crossorigin src="/assets/firebase-DEMnZ6g3.js"></script>
-    <script type="module" crossorigin src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js"></script>
-    <script type="module" crossorigin src="/assets/theme-C5hqLjq0.js"></script>
-    <script type="module" crossorigin src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js"></script>
-    <script type="module" crossorigin src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"></script>
-    <script type="module" crossorigin src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/firebase-Cy_VnHJ5.css">
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("lms-theme");
+        document.documentElement.dataset.theme = savedTheme === "dark" || savedTheme === "light"
+          ? savedTheme
+          : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      } catch {
+        document.documentElement.dataset.theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/styles-BDUUdjDT.js"></script>
+    <script type="module" crossorigin src="/assets/theme-C3-ZVDGj.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-BL0hnBnD.css">
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>

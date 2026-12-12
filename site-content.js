@@ -1,5 +1,3 @@
-import { doc, getDoc, getFirebaseServices } from "./firebase.js";
-
 const page = window.location.pathname.split("/").filter(Boolean).pop()?.replace(/\.html$/, "") || "index";
 const main = document.querySelector("main");
 const editableSelector = "a, h1, h2, h3, h4, h5, h6, p, span, li, strong, em, small, label, time, figcaption, blockquote, summary, img, button, section, footer, header";
@@ -15,6 +13,7 @@ const sectionMap = new Map(sections.map((section, index) => {
 const elementMap = new Map();
 let editorMode = false;
 let selectedElement;
+let editorStateReceived = false;
 
 function selectorFor(element) {
   const parts = [];
@@ -129,7 +128,10 @@ window.addEventListener("message", (event) => {
     sendToEditor("site-editor-ready", { sections: sectionDetails() });
   }
   if (event.data?.type === "site-editor-stop") setEditorMode(false);
-  if (event.data?.type === "site-editor-state") applyState(event.data.state);
+  if (event.data?.type === "site-editor-state") {
+    editorStateReceived = true;
+    applyState(event.data.state);
+  }
 });
 
 document.addEventListener("click", (event) => {
@@ -147,15 +149,20 @@ document.addEventListener("click", (event) => {
   });
 }, true);
 
-try {
-  const { db } = getFirebaseServices();
-  const snapshot = await getDoc(doc(db, "siteContent", page));
-  if (snapshot.exists()) applyState(snapshot.data());
-} catch (error) {
-  console.error("Could not load published website content.", error);
-  if (window.parent !== window) {
-    sendToEditor("site-editor-error", {
-      message: error instanceof Error ? error.message : "Could not load published website content.",
-    });
+async function loadPublishedContent() {
+  try {
+    const { doc, getDoc, getFirebaseServices } = await import("./firebase.js");
+    const { db } = getFirebaseServices();
+    const snapshot = await getDoc(doc(db, "siteContent", page));
+    if (snapshot.exists() && !editorStateReceived) applyState(snapshot.data());
+  } catch (error) {
+    console.error("Could not load published website content.", error);
+    if (window.parent !== window) {
+      sendToEditor("site-editor-error", {
+        message: error instanceof Error ? error.message : "Could not load published website content.",
+      });
+    }
   }
 }
+
+void loadPublishedContent();
