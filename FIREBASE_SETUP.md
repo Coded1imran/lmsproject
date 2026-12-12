@@ -8,7 +8,7 @@
    firebase deploy --only firestore:rules --project YOUR_FIREBASE_PROJECT_ID
    ```
 
-4. Create your admin account through the normal sign-up form. In Firebase Console, open **Authentication → Users**, copy that account's UID, then create a document at `admins/UID` in Firestore. The document can contain a field such as `createdAt`; its contents are not used by the app. Only the project owner should create admin documents.
-5. Sign in at `/admin` using that account's email and password. Firebase Authentication verifies the password; the app never stores it in Firestore. The Firestore rules restrict profile access to each account and grant the admin dashboard access only to UIDs with an `admins/{uid}` document.
+4. Create the administrator account in Firebase Console under **Authentication → Users**. Copy its UID and create a Firestore document at `admins/UID`; its contents are not used by the app. Only the project owner should create admin accounts and admin documents.
+5. Open `/admin` and sign in with that account. The dashboard edits text, images, links, section visibility, and section order on every public page. Published overrides are stored in the `siteContent` collection; public visitors can read them, but only administrators can change them.
 
-The rules must be deployed to Firebase for the admin restriction to protect user data. The Vercel rewrite serves the dashboard at `/admin`; Firebase Authentication and Firestore remain hosted by Google.
+The rules must be deployed to Firebase for admin-only editing to take effect. The Vercel rewrite serves the dashboard at `/admin`; Firebase Authentication and Firestore remain hosted by Google.

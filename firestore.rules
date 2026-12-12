@@ -31,5 +31,11 @@ service cloud.firestore {
       allow get: if signedIn() && request.auth.uid == userId;
       allow list, write: if false;
     }
+
+    match /siteContent/{pageId} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update, delete: if isAdmin();
+    }
   }
 }

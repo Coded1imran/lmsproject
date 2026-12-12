@@ -3,20 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Manage Synopsix accounts." />
-    <title>Admin dashboard | Synopsix</title>
+    <meta name="description" content="Edit the content and layout of the Synopsix website." />
+    <title>Website editor | Synopsix</title>
     <link rel="icon" type="image/jpeg" href="/assets/synopsix-logo-DTPihDbh.jpeg" />
     <base href="/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/assets/admin-BLHoAZlD.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/styles-BD2F6dYX.js">
-    <link rel="modulepreload" crossorigin href="/assets/firebase-CMInCRYR.js">
-    <link rel="stylesheet" crossorigin href="/assets/styles-CmwazRhO.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/assets/admin-DmDvt6g0.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/firebase-DEMnZ6g3.js">
+    <link rel="stylesheet" crossorigin href="/assets/firebase-Cy_VnHJ5.css">
   </head>
   <body class="dashboard-page">
-    <a class="skip-link" href="#admin-main">Skip to admin dashboard</a>
+    <a class="skip-link" href="#admin-main">Skip to website editor</a>
     <header class="dashboard-header">
       <a class="brand" href="./index.html" aria-label="Synopsix home">
         <img class="brand-mark" src="/assets/synopsix-logo-DTPihDbh.jpeg" alt="Synopsix logo" />
@@ -28,8 +27,8 @@
     <main class="dashboard-main admin-main" id="admin-main">
       <section class="account-card admin-login" id="admin-login">
         <p class="account-eyebrow">ADMIN ACCESS</p>
-        <h1>Sign in to the admin dashboard</h1>
-        <p class="account-intro">Use the email and password for your authorized Firebase account.</p>
+        <h1>Sign in to edit your website</h1>
+        <p class="account-intro">Use your authorized administrator account to manage the public website.</p>
         <form class="account-form" id="admin-login-form" novalidate>
           <div class="form-field">
             <label for="admin-email">Email address</label>
@@ -45,9 +44,10 @@
       </section>
 
       <section id="admin-denied" class="account-card admin-login" hidden>
-        <p class="account-eyebrow">ACCESS DENIED</p>
-        <h1>This account is not an administrator</h1>
+        <p class="account-eyebrow" id="admin-denied-eyebrow">ACCESS DENIED</p>
+        <h1 id="admin-denied-title">This account is not an administrator</h1>
         <p class="account-intro" id="admin-denied-message">An administrator must grant access to this Firebase account.</p>
+        <button class="button button-primary" id="admin-retry" type="button" hidden>Retry connection</button>
         <button class="button button-outline" id="admin-denied-logout" type="button">Sign out</button>
       </section>
 
@@ -55,20 +55,68 @@
         <div class="dashboard-welcome admin-welcome">
           <div>
             <p class="account-eyebrow">ADMINISTRATION</p>
-            <h1>Account overview</h1>
-            <p>Registered Synopsix accounts</p>
+            <h1>Website editor</h1>
+            <p>Choose a page, select an item in the preview, and edit it.</p>
           </div>
           <button class="button button-outline" id="admin-logout" type="button">Log out</button>
         </div>
-        <p class="form-message admin-message" id="admin-data-message" role="alert" aria-live="polite"></p>
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead><tr><th>Name</th><th>Email</th><th>Registered</th></tr></thead>
-            <tbody id="admin-users"></tbody>
-          </table>
+        <div class="site-editor">
+          <div class="site-editor-toolbar">
+            <label for="editor-page">Website page</label>
+            <select id="editor-page">
+              <option value="index">Home</option>
+              <option value="about">About</option>
+              <option value="solutions">Services</option>
+              <option value="projects">Projects</option>
+              <option value="news">Insights</option>
+              <option value="training">Training</option>
+              <option value="contact">Contact</option>
+            </select>
+            <a class="button button-outline" id="open-preview" href="./index.html" target="_blank" rel="noopener">Open page</a>
+          </div>
+          <div class="site-editor-layout">
+            <div class="site-editor-preview">
+              <iframe id="site-preview" title="Website preview" src="./index.html?site-editor-preview=1"></iframe>
+            </div>
+            <aside class="site-editor-panel" aria-label="Selected website content">
+              <h2>Page layout</h2>
+              <div id="editor-sections" class="editor-section-list" aria-label="Page sections"></div>
+              <hr />
+              <h2 id="editor-selection-title">Select an item in the preview</h2>
+              <div id="editor-fields" hidden>
+                <label class="editor-field" id="editor-text-field" hidden>
+                  <span>Text</span>
+                  <textarea id="editor-text" rows="4" maxlength="2000"></textarea>
+                </label>
+                <label class="editor-field" id="editor-image-field" hidden>
+                  <span>Image URL</span>
+                  <input id="editor-image-url" type="url" />
+                  <span>Image description</span>
+                  <input id="editor-image-alt" type="text" maxlength="300" />
+                </label>
+                <label class="editor-field" id="editor-background-field" hidden>
+                  <span>Section background image URL</span>
+                  <input id="editor-background-url" type="url" />
+                </label>
+                <label class="editor-field" id="editor-link-field" hidden>
+                  <span>Link URL</span>
+                  <input id="editor-link-url" type="text" maxlength="500" />
+                </label>
+                <div class="editor-section-controls" id="editor-section-controls" hidden>
+                  <label><input id="editor-section-visible" type="checkbox" checked /> Show this section</label>
+                  <div>
+                    <button class="button button-outline" id="editor-move-up" type="button">Move up</button>
+                    <button class="button button-outline" id="editor-move-down" type="button">Move down</button>
+                  </div>
+                </div>
+              </div>
+              <p class="form-message admin-message" id="editor-message" role="status" aria-live="polite"></p>
+              <button class="button button-primary editor-save" id="editor-save" type="button" disabled>Save website changes</button>
+            </aside>
+          </div>
         </div>
       </section>
       <p class="form-message admin-message" id="admin-config-message" role="alert" aria-live="polite"></p>
-    </main>
+    </main>
   </body>
 </html>

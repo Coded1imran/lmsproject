@@ -12,8 +12,6 @@ export default defineConfig({
         news: "news.html",
         training: "training.html",
         contact: "contact.html",
-        auth: "auth.html",
-        dashboard: "dashboard.html",
         admin: "admin.html",
       },
     },

@@ -475,6 +475,46 @@ main { max-width: 1440px; margin: 0 auto; background: var(--surface); }
 .section-link { margin-top: 16px; }
 .section-link:focus-visible, .text-link:focus-visible { outline: 3px solid #8bb8ee; outline-offset: 3px; }
 
+[hidden] { display: none !important; }
+.site-editor { margin: 20px 0 42px; }
+.site-editor-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.site-editor-toolbar label { color: var(--strong); font-size: 12px; font-weight: 700; }
+.site-editor-toolbar select, .editor-field input, .editor-field textarea {
+  min-width: 0;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  background: var(--surface);
+  font: 12px "Inter", sans-serif;
+}
+.site-editor-toolbar select { flex: 1; max-width: 280px; }
+.site-editor-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 16px; align-items: start; }
+.site-editor-preview { min-height: 650px; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-muted); }
+.site-editor-preview iframe { display: block; width: 100%; height: 75vh; min-height: 650px; border: 0; background: var(--surface); }
+.site-editor-panel { position: sticky; top: 90px; padding: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.site-editor-panel h2 { margin: 0 0 16px; color: var(--strong); font-size: 15px; line-height: 1.4; }
+.site-editor-panel hr { margin: 17px 0; border: 0; border-top: 1px solid var(--border); }
+.editor-section-list { display: grid; gap: 7px; }
+.editor-section-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 6px; align-items: center; padding: 7px; border-radius: 5px; background: var(--surface-muted); }
+.editor-section-row > span { overflow: hidden; color: var(--text); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.editor-section-row label { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 9px; }
+.editor-section-row .button { height: 28px; padding: 0 7px; font-size: 9px; }
+.editor-section-row .button:disabled { opacity: .45; cursor: not-allowed; }
+.editor-field { display: grid; gap: 7px; margin: 0 0 13px; color: var(--strong); font-size: 11px; font-weight: 700; }
+.editor-field input, .editor-field textarea { width: 100%; font-weight: 400; }
+.editor-field textarea { min-height: 92px; resize: vertical; line-height: 1.5; }
+.editor-section-controls { display: grid; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+.editor-section-controls label { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 11px; }
+.editor-section-controls > div { display: flex; gap: 8px; }
+.editor-section-controls .button { flex: 1; padding: 0 8px; }
+.editor-save { width: 100%; min-height: 42px; }
+.editor-save:disabled { opacity: .55; cursor: not-allowed; }
+.site-editor-mode body { cursor: crosshair; }
+.site-editor-mode [data-site-editor-id]:hover { outline: 2px dashed #315f9f !important; outline-offset: 2px; }
+.site-editor-mode [data-site-editor-selected="true"] { outline: 3px solid #315f9f !important; outline-offset: 2px; }
+
 .content-page { min-height: 100vh; background: var(--page-bg); }
 .content-main { width: min(100%, 1120px); padding: 0 30px 56px; background: var(--surface); }
 .content-hero { padding: 70px 48px 58px; border-bottom: 1px solid var(--border); background: linear-gradient(135deg, var(--surface-muted), var(--surface)); }
@@ -645,6 +685,11 @@ html[data-theme="dark"] .footer-mark { background: #fff; }
   .event-item > .text-link { grid-column: 2; }
 }
 @media (max-width: 560px) {
+  .site-editor-layout { grid-template-columns: 1fr; }
+  .site-editor-panel { position: static; grid-row: 1; }
+  .site-editor-preview, .site-editor-preview iframe { min-height: 460px; }
+  .site-editor-toolbar { flex-wrap: wrap; }
+  .site-editor-toolbar select { flex: 1 1 180px; }
   .content-main { padding: 0 12px 30px; }
   .content-hero { padding: 42px 16px 35px; }
   .content-hero h1 { font-size: 32px; }

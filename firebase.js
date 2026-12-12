@@ -1,34 +1,26 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
-  createUserWithEmailAndPassword,
   getAuth,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
-  updateProfile,
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
-  collection,
   doc,
   getDoc,
-  getDocs,
   getFirestore,
   serverTimestamp,
   setDoc,
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 export {
-  collection,
-  createUserWithEmailAndPassword,
   doc,
   getDoc,
-  getDocs,
   onAuthStateChanged,
   serverTimestamp,
   setDoc,
   signInWithEmailAndPassword,
   signOut,
-  updateProfile,
 };
 
 export function firebaseErrorMessage(error) {
